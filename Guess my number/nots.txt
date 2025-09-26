@@ -1,0 +1,15 @@
+DOM : Document Object Model 
+
+DOM:The DOM is an interface provided by the browser to interact with and manipulate HTML and XML documents
+
+DOM is not part of Javascript ? 
+yes its not part of js its methods in web-APIs and its build in the browser , and we can access this apis in js using web-apis 
+
+
+
+
+1- querySelector :
+document.querySelector('.message').textContent; 
+
+2-click event :
+document.querySelector('html class or id ').addEventListener('click',function())

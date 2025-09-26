@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 400;
+  height: 100vh;
+  color: #222;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main {
+  position: relative;
+  width: 100rem;
+  height: 60rem;
+  background: #fff;
+  box-shadow: 0 3rem 5rem rgba(0, 0, 0, 0.07);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+}
+
+.player {
+  flex: 50%;
+  padding: 9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.75s;
+  background: #fff;
+}
+
+.name {
+  position: relative;
+  font-size: 4rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  word-spacing: 2px;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  color: #888;
+}
+
+.score {
+  font-size: 8rem;
+  font-weight: 300;
+  color: #888;
+  margin-bottom: auto;
+}
+
+.player--active {
+  background: #e0e0e0;
+  box-shadow: 0 0 0 4px #b7e4c7;
+}
+.player--active .name {
+  font-weight: 700;
+  color: #222;
+}
+.player--active .score {
+  font-weight: 400;
+  color: #222;
+}
+
+.player--active .current {
+  opacity: 1;
+}
+
+.current {
+  background: #f5f5f5;
+  opacity: 1;
+  border-radius: 10px;
+  color: #222;
+  width: 65%;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.75s;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.03);
+}
+
+.current-label {
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-size: 1.7rem;
+  color: #888;
+}
+
+.current-score {
+  font-size: 3.5rem;
+}
+
+.btn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #222;
+  background: #fff;
+  border: 1px solid #ddd;
+  font-family: inherit;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 400;
+  transition: all 0.2s;
+  padding: 0.7rem 2.5rem;
+  border-radius: 50rem;
+  box-shadow: 0 1.75rem 3.5rem rgba(0, 0, 0, 0.04);
+}
+
+.btn::first-letter {
+  font-size: 2.4rem;
+  display: inline-block;
+  margin-right: 0.7rem;
+}
+
+.btn--new {
+  top: 4rem;
+}
+.btn--roll {
+  top: 39.3rem;
+}
+.btn--hold {
+  top: 46.1rem;
+}
+
+.btn:active {
+  transform: translate(-50%, 3px);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.08);
+}
+
+.btn:focus {
+  outline: none;
+}
+
+.dice {
+  position: absolute;
+  left: 50%;
+  top: 16.5rem;
+  transform: translateX(-50%);
+  height: 10rem;
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.04);
+}
+
+.player--winner {
+  background: #b7e4c7 !important;
+}
+.player--winner .name {
+  font-weight: 700;
+  color: #222;
+  text-shadow: none;
+}
+.player--winner .score {
+  color: #222;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(60%);
+}
+
+.btn:hover:not(:disabled) {
+  background: #f5f5f5;
+  color: #222;
+  border-color: #b7e4c7;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  padding: 3rem 4rem;
+  border-radius: 1rem;
+  box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  min-width: 30rem;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.hidden {
+  display: none !important;
+}
+.close-modal {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  font-size: 2.5rem;
+  color: #888;
+  cursor: pointer;
+}
+
+.btn--how-to-play-small {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #888;
+  font-size: 2rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  padding: 0;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+}
+.btn--how-to-play-small:hover:not(:disabled) {
+  background: #f5f5f5;
+  color: #222;
+  border-color: #b7e4c7;
+}
+
+@media (max-width: 700px) {
+  main {
+    width: 98vw;
+    height: auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 1rem 0;
+  }
+  .player {
+    padding: 3rem 1rem;
+  }
+  .dice {
+    height: 7rem;
+    top: 12rem;
+  }
+  .btn {
+    font-size: 1.3rem;
+    padding: 0.5rem 1.5rem;
+  }
+  .btn--how-to-play-small {
+    top: 0.7rem;
+    right: 1rem;
+    width: 2.7rem;
+    height: 2.7rem;
+    font-size: 1.4rem;
+  }
+}
